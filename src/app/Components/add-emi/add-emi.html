@@ -1,0 +1,56 @@
+<div class="container mt-5">
+
+  <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+
+    <h3 class="text-center mb-4">Add EMI</h3>
+
+    <form [formGroup]="EmiForm" (ngSubmit)="saveEmi()">
+
+      <div class="mb-3">
+        <label class="form-label">Loan ID</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Loan ID" 
+          formControlName="loanId"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Payment Date</label>
+        <input 
+          type="date" 
+          class="form-control" 
+          formControlName="paymentDate"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Amount Paid</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Amount Paid" 
+          formControlName="amountPaid"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Remaining Balance</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Remaining Balance" 
+          formControlName="remainingBalance"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Add EMI
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

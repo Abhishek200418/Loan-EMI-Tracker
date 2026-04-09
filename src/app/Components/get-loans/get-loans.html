@@ -1,0 +1,50 @@
+<div class="container mt-5">
+
+  <h2 class="text-center mb-4">Loan List</h2>
+
+  <div *ngIf="loans.length === 0" class="text-center">
+    <p class="text-muted">No loans available</p>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-6 mb-4" *ngFor="let l of loans">
+
+      <div class="card shadow h-100">
+
+        <div class="card-body">
+
+          <h5 class="card-title mb-3">{{l.borrowerName}}</h5>
+
+          <p class="card-text"><b>Amount:</b> ₹{{l.loanAmount}}</p>
+          <p class="card-text"><b>Interest:</b> {{l.interestRate}}%</p>
+          <p class="card-text"><b>Start Date:</b> {{l.startDate}}</p>
+          <p class="card-text"><b>Tenure:</b> {{l.tenureMonths}} months</p>
+
+          <span 
+            class="badge"
+            [ngClass]="l.status === 'ACTIVE' ? 'bg-success' : 'bg-secondary'">
+            {{l.status}}
+          </span>
+
+        </div>
+
+        <div class="card-footer d-flex justify-content-between">
+
+          <button class="btn btn-warning btn-sm" (click)="updateLoan(l)">
+            Edit
+          </button>
+
+          <button class="btn btn-danger btn-sm" (click)="deleteLoan(l.id!)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

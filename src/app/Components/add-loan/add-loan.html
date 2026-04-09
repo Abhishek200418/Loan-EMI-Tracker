@@ -1,0 +1,87 @@
+<div class="container mt-5">
+
+  <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+
+    <h3 class="text-center mb-4">
+      {{ editId ? 'Update Loan' : 'Add Loan' }}
+    </h3>
+
+    <form [formGroup]="LoanForm" (ngSubmit)="saveLoan()">
+
+      <div class="mb-3">
+        <label class="form-label">Borrower Name</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Enter Borrower Name" 
+          formControlName="borrowerName"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Loan Amount</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Loan Amount" 
+          formControlName="loanAmount"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Interest Rate (%)</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Interest Rate" 
+          formControlName="interestRate"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Tenure (Months)</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter Tenure" 
+          formControlName="tenureMonths"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">EMI Amount</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          placeholder="Enter EMI Amount" 
+          formControlName="emiAmount"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        <input 
+          type="date" 
+          class="form-control" 
+          formControlName="startDate"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" formControlName="status">
+          <option value="">Select Status</option>
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="CLOSED">CLOSED</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        {{ editId ? 'Update Loan' : 'Add Loan' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
